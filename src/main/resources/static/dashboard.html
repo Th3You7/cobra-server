@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Cobra Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/custom.css" />
+</head>
+<body class="bg-gray-50 text-gray-800">
+<div class="flex h-screen overflow-hidden">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-white flex flex-col -translate-x-full lg:translate-x-0 lg:static lg:inset-auto">
+    <div class="px-6 py-5 border-b border-slate-700/60">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-white leading-tight">Cobra IPTV</h1>
+          <p class="text-xs text-slate-400">Admin Panel</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+      <a href="/dashboard.html" data-nav="dashboard.html"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="/devices.html" data-nav="devices.html"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-linecap="round" stroke-width="2.5"/></svg>
+        Devices
+      </a>
+      <a href="/users.html" data-nav="users.html"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4a4 4 0 11-8 0 4 4 0 018 0zm6 4a2 2 0 11-4 0 2 2 0 014 0zM5 16a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        Users
+      </a>
+      <a href="/sources.html" data-nav="sources.html"
+        class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+        Sources
+      </a>
+    </nav>
+
+    <div class="px-3 py-4 border-t border-slate-700/60">
+      <div class="flex items-center gap-3 px-3 py-2 mb-2">
+        <div class="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center text-xs font-bold text-white" id="avatarInitial">A</div>
+        <span class="text-sm text-slate-300 truncate" id="navUsername">Admin</span>
+      </div>
+      <button onclick="Auth.logout()"
+        class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-red-600/20 hover:text-red-400 text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile overlay -->
+  <div id="overlay" class="fixed inset-0 z-30 bg-black/50 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+  <!-- ── Main ─────────────────────────────────────────────────────── -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <!-- Top bar -->
+    <header class="bg-white border-b border-gray-200 px-4 lg:px-6 py-4 flex items-center gap-4 flex-shrink-0">
+      <button class="lg:hidden p-1.5 rounded-lg hover:bg-gray-100" onclick="openSidebar()">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h2 class="text-lg font-semibold text-gray-800">Dashboard</h2>
+      <span class="ml-auto text-xs text-gray-400" id="lastUpdated"></span>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-1 overflow-y-auto p-4 lg:p-6 space-y-6">
+
+      <!-- Stat cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs font-medium text-gray-500 uppercase tracking-wide">Total Devices</p>
+          <p class="text-3xl font-bold text-gray-800 mt-2" id="statTotal">—</p>
+          <p class="text-xs text-gray-400 mt-1">registered</p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs font-medium text-green-600 uppercase tracking-wide">Authorized</p>
+          <p class="text-3xl font-bold text-green-600 mt-2" id="statAuthorized">—</p>
+          <p class="text-xs text-gray-400 mt-1">active devices</p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs font-medium text-yellow-600 uppercase tracking-wide">Trial</p>
+          <p class="text-3xl font-bold text-yellow-600 mt-2" id="statTrial">—</p>
+          <p class="text-xs text-gray-400 mt-1">in trial period</p>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+          <p class="text-xs font-medium text-purple-600 uppercase tracking-wide">Total Users</p>
+          <p class="text-3xl font-bold text-purple-600 mt-2" id="statUsers">—</p>
+          <p class="text-xs text-gray-400 mt-1">accounts</p>
+        </div>
+      </div>
+
+      <!-- Secondary stats row -->
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm flex items-center gap-4">
+          <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500">Expired</p>
+            <p class="text-xl font-bold text-red-600" id="statExpired">—</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm flex items-center gap-4">
+          <div class="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500">Pending</p>
+            <p class="text-xl font-bold text-gray-600" id="statPending">—</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-xl border border-gray-200 p-4 shadow-sm flex items-center gap-4">
+          <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          </div>
+          <div>
+            <p class="text-sm text-gray-500">Sources</p>
+            <p class="text-xl font-bold text-blue-600" id="statSources">—</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent devices table -->
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+          <h3 class="font-semibold text-gray-800">Recent Devices</h3>
+          <a href="/devices.html" class="text-sm text-blue-600 hover:text-blue-700 font-medium">View all →</a>
+        </div>
+        <div class="table-wrap">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-100">
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Device Key</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Model</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">OS</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Last Seen</th>
+              </tr>
+            </thead>
+            <tbody id="recentDevicesBody" class="divide-y divide-gray-100">
+              <!-- skeleton -->
+              <tr><td colspan="5" class="px-4 py-3"><div class="h-4 bg-gray-200 rounded animate-pulse w-3/4"></div></td></tr>
+              <tr><td colspan="5" class="px-4 py-3"><div class="h-4 bg-gray-200 rounded animate-pulse w-1/2"></div></td></tr>
+              <tr><td colspan="5" class="px-4 py-3"><div class="h-4 bg-gray-200 rounded animate-pulse w-2/3"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="/js/auth.js"></script>
+<script src="/js/api.js"></script>
+<script>
+  Auth.requireAdmin();
+
+  // Set username in sidebar
+  const username = Auth.getUsername();
+  if (username) {
+    document.getElementById('navUsername').textContent = username;
+    document.getElementById('avatarInitial').textContent = username[0].toUpperCase();
+  }
+
+  // Highlight active nav link
+  const currentPage = window.location.pathname.split('/').pop() || 'dashboard.html';
+  document.querySelectorAll('[data-nav]').forEach(link => {
+    if (link.getAttribute('data-nav') === currentPage) link.classList.add('nav-active');
+  });
+
+  // Sidebar toggle
+  function openSidebar()  { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('overlay').classList.remove('hidden'); }
+  function closeSidebar() { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('overlay').classList.add('hidden'); }
+
+  async function loadStats() {
+    try {
+      const [devices, users, sources] = await Promise.all([
+        StatsAPI.getDeviceStats(),
+        StatsAPI.getUserStats(),
+        StatsAPI.getSourceStats(),
+      ]);
+      document.getElementById('statTotal').textContent      = devices.total;
+      document.getElementById('statAuthorized').textContent = devices.authorized;
+      document.getElementById('statTrial').textContent      = devices.trial;
+      document.getElementById('statExpired').textContent    = devices.expired;
+      document.getElementById('statPending').textContent    = devices.pending;
+      document.getElementById('statUsers').textContent      = users.total;
+      document.getElementById('statSources').textContent    = sources.total;
+      document.getElementById('lastUpdated').textContent    = 'Updated ' + new Date().toLocaleTimeString();
+    } catch (e) {
+      Utils.showToast('Failed to load stats: ' + e.message, 'error');
+    }
+  }
+
+  async function loadRecentDevices() {
+    const tbody = document.getElementById('recentDevicesBody');
+    try {
+      const data = await DevicesAPI.list(0, 10, 'all');
+      const devices = data.content || [];
+      if (!devices.length) {
+        tbody.innerHTML = Utils.emptyState('No devices registered yet', 5);
+        return;
+      }
+      tbody.innerHTML = devices.map(d => {
+        const status = Utils.computeDeviceStatus(d);
+        return `<tr class="hover:bg-gray-50">
+          <td class="px-4 py-3 font-mono text-xs text-gray-600">${Utils.truncate(d.device_key, 18)}</td>
+          <td class="px-4 py-3">${d.device_model || '—'}</td>
+          <td class="px-4 py-3 text-gray-500">${[d.os_name, d.os_version].filter(Boolean).join(' ') || '—'}</td>
+          <td class="px-4 py-3">${Utils.statusBadge(status)}</td>
+          <td class="px-4 py-3 text-gray-500 text-xs">${Utils.formatDate(d.last_seen_at, true)}</td>
+        </tr>`;
+      }).join('');
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-red-500 text-sm">${e.message}</td></tr>`;
+    }
+  }
+
+  (async () => {
+    await Promise.all([loadStats(), loadRecentDevices()]);
+  })();
+</script>
+</body>
+</html>

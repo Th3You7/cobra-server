@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sources — Cobra Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/custom.css" />
+</head>
+<body class="bg-gray-50 text-gray-800">
+<div class="flex h-screen overflow-hidden">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-white flex flex-col -translate-x-full lg:translate-x-0 lg:static lg:inset-auto">
+    <div class="px-6 py-5 border-b border-slate-700/60">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div><h1 class="font-bold text-white leading-tight">Cobra IPTV</h1><p class="text-xs text-slate-400">Admin Panel</p></div>
+      </div>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+      <a href="/dashboard.html" data-nav="dashboard.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="/devices.html" data-nav="devices.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-linecap="round" stroke-width="2.5"/></svg>
+        Devices
+      </a>
+      <a href="/users.html" data-nav="users.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4a4 4 0 11-8 0 4 4 0 018 0zm6 4a2 2 0 11-4 0 2 2 0 014 0zM5 16a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        Users
+      </a>
+      <a href="/sources.html" data-nav="sources.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+        Sources
+      </a>
+    </nav>
+    <div class="px-3 py-4 border-t border-slate-700/60">
+      <div class="flex items-center gap-3 px-3 py-2 mb-2">
+        <div class="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center text-xs font-bold text-white" id="avatarInitial">A</div>
+        <span class="text-sm text-slate-300 truncate" id="navUsername">Admin</span>
+      </div>
+      <button onclick="Auth.logout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-red-600/20 hover:text-red-400 text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="fixed inset-0 z-30 bg-black/50 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+  <!-- ── Main ─────────────────────────────────────────────────────── -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <header class="bg-white border-b border-gray-200 px-4 lg:px-6 py-4 flex items-center gap-4 flex-shrink-0">
+      <button class="lg:hidden p-1.5 rounded-lg hover:bg-gray-100" onclick="openSidebar()">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h2 class="text-lg font-semibold text-gray-800">Sources</h2>
+      <span class="ml-auto text-xs text-gray-400" id="paginationInfo"></span>
+      <button onclick="openAddSource()" class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Add Source
+      </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 lg:p-6">
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="table-wrap">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-100">
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Type</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Scope</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Global</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">URL</th>
+                <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="sourcesBody" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 border-t border-gray-100 flex items-center justify-between bg-gray-50">
+          <button id="prevBtn" onclick="prevPage()" disabled class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed">← Prev</button>
+          <span class="text-sm text-gray-500" id="pageLabel">Page 1</span>
+          <button id="nextBtn" onclick="nextPage()" disabled class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed">Next →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ── Add / Edit Source Modal ──────────────────────────────────── -->
+<div id="sourceModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="modal-box bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-semibold text-gray-800" id="sourceModalTitle">Add Source</h3>
+      <button onclick="Utils.closeModal('sourceModal')" class="text-gray-400 hover:text-gray-600 text-xl leading-none">&times;</button>
+    </div>
+    <form id="sourceForm" class="space-y-4">
+      <input type="hidden" id="sourceId" />
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Type <span class="text-red-500">*</span></label>
+          <select id="fType" onchange="toggleXtreamFields()" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="m3u">M3U</option>
+            <option value="xtream">Xtream</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+          <input id="fName" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="My Source"/>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">URL <span class="text-red-500">*</span></label>
+        <input id="fUrl" type="url" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="http://example.com/playlist.m3u"/>
+      </div>
+
+      <!-- Xtream-only fields -->
+      <div id="xtreamFields" class="hidden space-y-4 p-4 bg-purple-50 border border-purple-100 rounded-xl">
+        <p class="text-xs font-medium text-purple-600 uppercase tracking-wide">Xtream Credentials</p>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+            <input id="fXUsername" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="username"/>
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+            <input id="fXPassword" type="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••"/>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input id="fGlobal" type="checkbox" class="rounded text-blue-600"/>
+        <label class="text-sm text-gray-700 cursor-pointer" for="fGlobal">
+          Global <span class="text-gray-400 text-xs">(push to all devices automatically)</span>
+        </label>
+      </div>
+
+      <div id="sourceFormError" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="Utils.closeModal('sourceModal')" class="flex-1 px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50 transition-colors">Cancel</button>
+        <button type="submit" id="sourceSubmitBtn" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg text-sm transition-colors">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── Assign to Devices Modal ──────────────────────────────────── -->
+<div id="assignModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="modal-box bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-lg font-semibold text-gray-800">Assign to Devices</h3>
+      <button onclick="Utils.closeModal('assignModal')" class="text-gray-400 hover:text-gray-600 text-xl leading-none">&times;</button>
+    </div>
+    <input id="deviceSearch" type="text" placeholder="Search devices…" oninput="filterDeviceList()"
+      class="w-full px-3 py-2 mb-3 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
+    <div id="deviceListWrap" class="max-h-72 overflow-y-auto border border-gray-100 rounded-xl divide-y divide-gray-100">
+      <div class="p-4 text-center text-gray-400 text-sm animate-pulse">Loading devices…</div>
+    </div>
+    <div class="flex gap-3 mt-4">
+      <button onclick="Utils.closeModal('assignModal')" class="flex-1 px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50 transition-colors">Cancel</button>
+      <button onclick="confirmAssign()" id="assignConfirmBtn" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg text-sm transition-colors">Assign Selected</button>
+    </div>
+  </div>
+</div>
+
+<script src="/js/auth.js"></script>
+<script src="/js/api.js"></script>
+<script>
+  Auth.requireAdmin();
+  const uname = Auth.getUsername();
+  if (uname) { document.getElementById('navUsername').textContent = uname; document.getElementById('avatarInitial').textContent = uname[0].toUpperCase(); }
+  document.querySelectorAll('[data-nav]').forEach(l => { if (l.getAttribute('data-nav') === window.location.pathname.split('/').pop()) l.classList.add('nav-active'); });
+  function openSidebar()  { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('overlay').classList.remove('hidden'); }
+  function closeSidebar() { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('overlay').classList.add('hidden'); }
+
+  let state = { page: 0, totalPages: 1, totalElements: 0, assignSourceId: null, allDevices: [] };
+  const PAGE_SIZE = 20;
+
+  // ── Sources table ──────────────────────────────────────────────
+  async function loadSources() {
+    const tbody = document.getElementById('sourcesBody');
+    tbody.innerHTML = Utils.skeletonRows(6);
+    try {
+      const data = await SourcesAPI.list(state.page, PAGE_SIZE);
+      const sources = data.content || [];
+      state.totalPages    = data.totalPages    || 1;
+      state.totalElements = data.totalElements || 0;
+
+      document.getElementById('paginationInfo').textContent = `${state.totalElements} source${state.totalElements !== 1 ? 's' : ''}`;
+      document.getElementById('pageLabel').textContent = `Page ${state.page + 1} of ${state.totalPages}`;
+      document.getElementById('prevBtn').disabled = state.page === 0;
+      document.getElementById('nextBtn').disabled = state.page >= state.totalPages - 1;
+
+      if (!sources.length) { tbody.innerHTML = Utils.emptyState('No sources found', 6); return; }
+
+      tbody.innerHTML = sources.map(s => {
+        const typeBadge   = s.type === 'xtream'
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-700 ring-1 ring-inset ring-purple-600/20">Xtream</span>`
+          : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700 ring-1 ring-inset ring-blue-600/20">M3U</span>`;
+        const scopeBadge  = s.scope === 'admin'
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700 ring-1 ring-inset ring-orange-600/20">Admin</span>`
+          : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 ring-1 ring-inset ring-gray-500/20">User</span>`;
+        const globalBadge = s.is_global
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700 ring-1 ring-inset ring-green-600/20">Global</span>`
+          : `<span class="text-gray-300 text-xs">—</span>`;
+
+        return `<tr class="hover:bg-gray-50">
+          <td class="px-4 py-3">
+            <div class="font-medium text-gray-800">${s.name || '—'}</div>
+            <div class="text-xs text-gray-400">${s.username ? `User: ${s.username}` : ''}</div>
+          </td>
+          <td class="px-4 py-3">${typeBadge}</td>
+          <td class="px-4 py-3">${scopeBadge}</td>
+          <td class="px-4 py-3">${globalBadge}</td>
+          <td class="px-4 py-3 font-mono text-xs text-gray-500 max-w-xs" title="${s.url}">${Utils.truncate(s.url, 40)}</td>
+          <td class="px-4 py-3 text-right">
+            <div class="flex items-center justify-end gap-1.5">
+              <button onclick='openEditSource(${JSON.stringify(s)})' class="px-2.5 py-1 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors">Edit</button>
+              <button onclick="openAssign('${s.id}')" class="px-2.5 py-1 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg border border-indigo-200 transition-colors">Assign</button>
+              ${!s.is_global ? `<button onclick="doMakeGlobal('${s.id}','${(s.name||'this source').replace(/'/g,"\\'")}')" class="px-2.5 py-1 text-xs font-medium text-green-700 bg-green-50 hover:bg-green-100 rounded-lg border border-green-200 transition-colors">Make Global</button>` : ''}
+              <button onclick="doDeleteSource('${s.id}','${(s.name||'this source').replace(/'/g,"\\'")}')" class="px-2.5 py-1 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors">Delete</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-red-500 text-sm">${e.message}</td></tr>`;
+      Utils.showToast(e.message, 'error');
+    }
+  }
+
+  function prevPage() { if (state.page > 0) { state.page--; loadSources(); } }
+  function nextPage() { if (state.page < state.totalPages - 1) { state.page++; loadSources(); } }
+
+  // ── Xtream fields toggle ───────────────────────────────────────
+  function toggleXtreamFields() {
+    const isXtream = document.getElementById('fType').value === 'xtream';
+    document.getElementById('xtreamFields').classList.toggle('hidden', !isXtream);
+  }
+
+  // ── Add Source ────────────────────────────────────────────────
+  function openAddSource() {
+    document.getElementById('sourceId').value     = '';
+    document.getElementById('fType').value        = 'm3u';
+    document.getElementById('fName').value        = '';
+    document.getElementById('fUrl').value         = '';
+    document.getElementById('fXUsername').value   = '';
+    document.getElementById('fXPassword').value   = '';
+    document.getElementById('fGlobal').checked    = false;
+    document.getElementById('sourceFormError').classList.add('hidden');
+    toggleXtreamFields();
+    document.getElementById('sourceModalTitle').textContent     = 'Add Source';
+    document.getElementById('sourceSubmitBtn').textContent      = 'Create Source';
+    Utils.openModal('sourceModal');
+  }
+
+  function openEditSource(source) {
+    document.getElementById('sourceId').value     = source.id;
+    document.getElementById('fType').value        = source.type   || 'm3u';
+    document.getElementById('fName').value        = source.name   || '';
+    document.getElementById('fUrl').value         = source.url    || '';
+    document.getElementById('fXUsername').value   = source.username || '';
+    document.getElementById('fXPassword').value   = source.password || '';
+    document.getElementById('fGlobal').checked    = !!source.is_global;
+    document.getElementById('sourceFormError').classList.add('hidden');
+    toggleXtreamFields();
+    document.getElementById('sourceModalTitle').textContent     = 'Edit Source';
+    document.getElementById('sourceSubmitBtn').textContent      = 'Save Changes';
+    Utils.openModal('sourceModal');
+  }
+
+  document.getElementById('sourceForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn    = document.getElementById('sourceSubmitBtn');
+    const errDiv = document.getElementById('sourceFormError');
+    const id     = document.getElementById('sourceId').value;
+    const isEdit = !!id;
+
+    const type = document.getElementById('fType').value;
+    const url  = document.getElementById('fUrl').value.trim();
+    if (!url) {
+      errDiv.textContent = 'URL is required';
+      errDiv.classList.remove('hidden');
+      return;
+    }
+
+    btn.disabled = true; btn.textContent = 'Saving…';
+    errDiv.classList.add('hidden');
+
+    const payload = {
+      type,
+      name:      document.getElementById('fName').value.trim()      || undefined,
+      url,
+      username:  document.getElementById('fXUsername').value.trim() || undefined,
+      password:  document.getElementById('fXPassword').value        || undefined,
+      is_global: document.getElementById('fGlobal').checked,
+    };
+
+    try {
+      if (isEdit) {
+        await SourcesAPI.update(id, payload);
+        Utils.showToast('Source updated', 'success');
+      } else {
+        await SourcesAPI.create(payload);
+        Utils.showToast('Source created', 'success');
+      }
+      Utils.closeModal('sourceModal');
+      loadSources();
+    } catch (err) {
+      errDiv.textContent = err.message;
+      errDiv.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = isEdit ? 'Save Changes' : 'Create Source';
+    }
+  });
+
+  // ── Delete source ─────────────────────────────────────────────
+  async function doDeleteSource(id, name) {
+    if (!confirm(`Delete source "${name}"?`)) return;
+    try {
+      await SourcesAPI.delete(id);
+      Utils.showToast('Source deleted', 'success');
+      loadSources();
+    } catch (e) {
+      Utils.showToast(e.message, 'error');
+    }
+  }
+
+  // ── Make Global ───────────────────────────────────────────────
+  async function doMakeGlobal(id, name) {
+    if (!confirm(`Make "${name}" global? It will be pushed to all existing devices.`)) return;
+    try {
+      await SourcesAPI.makeGlobal(id);
+      Utils.showToast('Source is now global', 'success');
+      loadSources();
+    } catch (e) {
+      Utils.showToast(e.message, 'error');
+    }
+  }
+
+  // ── Assign to devices ─────────────────────────────────────────
+  async function openAssign(sourceId) {
+    state.assignSourceId = sourceId;
+    document.getElementById('deviceSearch').value = '';
+    document.getElementById('assignModal').classList.remove('hidden');
+    const wrap = document.getElementById('deviceListWrap');
+    wrap.innerHTML = '<div class="p-4 text-center text-gray-400 text-sm animate-pulse">Loading devices…</div>';
+
+    try {
+      const data = await DevicesAPI.list(0, 500, 'all');
+      state.allDevices = data.content || [];
+      renderDeviceList(state.allDevices);
+    } catch (e) {
+      wrap.innerHTML = `<div class="p-4 text-center text-red-500 text-sm">${e.message}</div>`;
+    }
+  }
+
+  function renderDeviceList(devices) {
+    const wrap = document.getElementById('deviceListWrap');
+    if (!devices.length) {
+      wrap.innerHTML = '<div class="p-4 text-center text-gray-400 text-sm">No devices found</div>';
+      return;
+    }
+    wrap.innerHTML = devices.map(d => `
+      <label class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 cursor-pointer">
+        <input type="checkbox" value="${d.id}" class="device-checkbox rounded text-blue-600"/>
+        <div>
+          <div class="text-sm font-medium text-gray-800">${d.device_model || 'Unknown'}</div>
+          <div class="text-xs text-gray-400 font-mono">${Utils.truncate(d.device_key, 20)}</div>
+        </div>
+        <div class="ml-auto">${Utils.statusBadge(Utils.computeDeviceStatus(d))}</div>
+      </label>
+    `).join('');
+  }
+
+  function filterDeviceList() {
+    const q = document.getElementById('deviceSearch').value.toLowerCase();
+    const filtered = state.allDevices.filter(d =>
+      (d.device_key || '').toLowerCase().includes(q) ||
+      (d.device_model || '').toLowerCase().includes(q) ||
+      (d.brand || '').toLowerCase().includes(q)
+    );
+    renderDeviceList(filtered);
+  }
+
+  async function confirmAssign() {
+    const selected = [...document.querySelectorAll('.device-checkbox:checked')].map(cb => cb.value);
+    if (!selected.length) { Utils.showToast('Select at least one device', 'warning'); return; }
+
+    const btn = document.getElementById('assignConfirmBtn');
+    btn.disabled = true; btn.textContent = 'Assigning…';
+    try {
+      await SourcesAPI.assignToDevices(state.assignSourceId, selected);
+      Utils.closeModal('assignModal');
+      Utils.showToast(`Assigned to ${selected.length} device${selected.length !== 1 ? 's' : ''}`, 'success');
+    } catch (e) {
+      Utils.showToast(e.message, 'error');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Assign Selected';
+    }
+  }
+
+  // Close modals on backdrop
+  ['sourceModal','assignModal'].forEach(id => {
+    document.getElementById(id).addEventListener('click', e => {
+      if (e.target === e.currentTarget) Utils.closeModal(id);
+    });
+  });
+
+  loadSources();
+</script>
+</body>
+</html>

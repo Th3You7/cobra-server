@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <changeSet id="006-create-watch-history" author="cobra">
+        <createTable tableName="watch_history">
+            <column name="id" type="UUID" defaultValueComputed="gen_random_uuid()">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="UUID">
+                <constraints nullable="false"/>
+            </column>
+            <column name="device_id" type="UUID"/>
+            <column name="content_id" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="content_type" type="VARCHAR(20)"/>
+            <column name="content_name" type="VARCHAR(255)"/>
+            <column name="content_icon" type="VARCHAR(500)"/>
+            <column name="source_id" type="UUID"/>
+            <column name="last_position_seconds" type="INT" defaultValueNumeric="0"/>
+            <column name="total_duration_seconds" type="INT"/>
+            <column name="watched_duration_seconds" type="INT" defaultValueNumeric="0"/>
+            <column name="first_watched_at" type="TIMESTAMP WITH TIME ZONE"/>
+            <column name="last_watched_at" type="TIMESTAMP WITH TIME ZONE"/>
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="watch_history"
+                baseColumnNames="user_id"
+                constraintName="fk_watch_history_user"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                onDelete="CASCADE"/>
+
+        <addForeignKeyConstraint
+                baseTableName="watch_history"
+                baseColumnNames="device_id"
+                constraintName="fk_watch_history_device"
+                referencedTableName="devices"
+                referencedColumnNames="id"
+                onDelete="SET NULL"/>
+
+        <addForeignKeyConstraint
+                baseTableName="watch_history"
+                baseColumnNames="source_id"
+                constraintName="fk_watch_history_source"
+                referencedTableName="sources"
+                referencedColumnNames="id"
+                onDelete="SET NULL"/>
+
+        <addUniqueConstraint
+                tableName="watch_history"
+                columnNames="user_id, content_id, source_id"
+                constraintName="uq_watch_history_user_content_source"/>
+
+        <createIndex indexName="idx_watch_history_user_id" tableName="watch_history">
+            <column name="user_id"/>
+        </createIndex>
+        <createIndex indexName="idx_watch_history_last_watched" tableName="watch_history">
+            <column name="last_watched_at" descending="true"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

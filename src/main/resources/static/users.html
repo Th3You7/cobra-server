@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Users — Cobra Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/custom.css" />
+</head>
+<body class="bg-gray-50 text-gray-800">
+<div class="flex h-screen overflow-hidden">
+
+  <!-- ── Sidebar ─────────────────────────────────────────────────── -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-slate-900 text-white flex flex-col -translate-x-full lg:translate-x-0 lg:static lg:inset-auto">
+    <div class="px-6 py-5 border-b border-slate-700/60">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <div><h1 class="font-bold text-white leading-tight">Cobra IPTV</h1><p class="text-xs text-slate-400">Admin Panel</p></div>
+      </div>
+    </div>
+    <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+      <a href="/dashboard.html" data-nav="dashboard.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="/devices.html" data-nav="devices.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-linecap="round" stroke-width="2.5"/></svg>
+        Devices
+      </a>
+      <a href="/users.html" data-nav="users.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m9-4a4 4 0 11-8 0 4 4 0 018 0zm6 4a2 2 0 11-4 0 2 2 0 014 0zM5 16a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        Users
+      </a>
+      <a href="/sources.html" data-nav="sources.html" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+        Sources
+      </a>
+    </nav>
+    <div class="px-3 py-4 border-t border-slate-700/60">
+      <div class="flex items-center gap-3 px-3 py-2 mb-2">
+        <div class="w-7 h-7 rounded-full bg-blue-600 flex items-center justify-center text-xs font-bold text-white" id="avatarInitial">A</div>
+        <span class="text-sm text-slate-300 truncate" id="navUsername">Admin</span>
+      </div>
+      <button onclick="Auth.logout()" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-red-600/20 hover:text-red-400 text-sm transition-colors">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <div id="overlay" class="fixed inset-0 z-30 bg-black/50 hidden lg:hidden" onclick="closeSidebar()"></div>
+
+  <!-- ── Main ─────────────────────────────────────────────────────── -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <header class="bg-white border-b border-gray-200 px-4 lg:px-6 py-4 flex items-center gap-4 flex-shrink-0">
+      <button class="lg:hidden p-1.5 rounded-lg hover:bg-gray-100" onclick="openSidebar()">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h2 class="text-lg font-semibold text-gray-800">Users</h2>
+      <span class="ml-auto text-xs text-gray-400" id="paginationInfo"></span>
+      <button onclick="openAddUser()"
+        class="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition-colors">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Add User
+      </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-4 lg:p-6">
+      <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <div class="table-wrap">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-gray-50 border-b border-gray-100">
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Username</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Email</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Full Name</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Role</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Created</th>
+                <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody" class="divide-y divide-gray-100"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 border-t border-gray-100 flex items-center justify-between bg-gray-50">
+          <button id="prevBtn" onclick="prevPage()" disabled class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed">← Prev</button>
+          <span class="text-sm text-gray-500" id="pageLabel">Page 1</span>
+          <button id="nextBtn" onclick="nextPage()" disabled class="px-3 py-1.5 text-sm border border-gray-200 rounded-lg hover:bg-white disabled:opacity-40 disabled:cursor-not-allowed">Next →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ── Add / Edit User Modal ────────────────────────────────────── -->
+<div id="userModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="modal-box bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="text-lg font-semibold text-gray-800" id="modalTitle">Add User</h3>
+      <button onclick="Utils.closeModal('userModal')" class="text-gray-400 hover:text-gray-600 text-xl leading-none">&times;</button>
+    </div>
+    <form id="userForm" class="space-y-4">
+      <input type="hidden" id="userId" />
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Username <span class="text-red-500" id="usernameRequired">*</span></label>
+          <input id="fUsername" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="johndoe"/>
+        </div>
+        <div id="passwordField">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Password <span class="text-red-500">*</span></label>
+          <input id="fPassword" type="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="••••••••"/>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <input id="fEmail" type="email" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="john@example.com"/>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+          <input id="fFullName" type="text" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="John Doe"/>
+        </div>
+      </div>
+      <div class="flex items-center gap-6">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="fIsAdmin" type="checkbox" class="rounded text-blue-600"/>
+          <span class="text-sm text-gray-700">Admin</span>
+        </label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input id="fIsActive" type="checkbox" class="rounded text-blue-600" checked/>
+          <span class="text-sm text-gray-700">Active</span>
+        </label>
+      </div>
+      <div id="formError" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3"></div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="Utils.closeModal('userModal')" class="flex-1 px-4 py-2 border border-gray-200 rounded-lg text-sm hover:bg-gray-50 transition-colors">Cancel</button>
+        <button type="submit" id="userSubmitBtn" class="flex-1 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg text-sm transition-colors">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="/js/auth.js"></script>
+<script src="/js/api.js"></script>
+<script>
+  Auth.requireAdmin();
+  const uname = Auth.getUsername();
+  if (uname) { document.getElementById('navUsername').textContent = uname; document.getElementById('avatarInitial').textContent = uname[0].toUpperCase(); }
+  document.querySelectorAll('[data-nav]').forEach(l => { if (l.getAttribute('data-nav') === window.location.pathname.split('/').pop()) l.classList.add('nav-active'); });
+  function openSidebar()  { document.getElementById('sidebar').classList.remove('-translate-x-full'); document.getElementById('overlay').classList.remove('hidden'); }
+  function closeSidebar() { document.getElementById('sidebar').classList.add('-translate-x-full'); document.getElementById('overlay').classList.add('hidden'); }
+
+  let state = { page: 0, totalPages: 1, totalElements: 0 };
+  const PAGE_SIZE = 20;
+
+  async function loadUsers() {
+    const tbody = document.getElementById('usersBody');
+    tbody.innerHTML = Utils.skeletonRows(7);
+    try {
+      const data = await UsersAPI.list(state.page, PAGE_SIZE);
+      const users = data.content || [];
+      state.totalPages    = data.totalPages    || 1;
+      state.totalElements = data.totalElements || 0;
+
+      document.getElementById('paginationInfo').textContent = `${state.totalElements} user${state.totalElements !== 1 ? 's' : ''}`;
+      document.getElementById('pageLabel').textContent = `Page ${state.page + 1} of ${state.totalPages}`;
+      document.getElementById('prevBtn').disabled = state.page === 0;
+      document.getElementById('nextBtn').disabled = state.page >= state.totalPages - 1;
+
+      if (!users.length) { tbody.innerHTML = Utils.emptyState('No users found', 7); return; }
+
+      tbody.innerHTML = users.map(u => {
+        const adminBadge  = u.is_admin  ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700 ring-1 ring-inset ring-blue-600/20">Admin</span>` : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-500">User</span>`;
+        const activeBadge = u.is_active ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700 ring-1 ring-inset ring-green-600/20">Active</span>` : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-600 ring-1 ring-inset ring-red-600/20">Inactive</span>`;
+        return `<tr class="hover:bg-gray-50">
+          <td class="px-4 py-3 font-medium text-gray-800">${u.username}</td>
+          <td class="px-4 py-3 text-gray-500">${u.email || '—'}</td>
+          <td class="px-4 py-3 text-gray-500">${u.full_name || '—'}</td>
+          <td class="px-4 py-3">${adminBadge}</td>
+          <td class="px-4 py-3">${activeBadge}</td>
+          <td class="px-4 py-3 text-xs text-gray-400">${Utils.formatDate(u.created_at)}</td>
+          <td class="px-4 py-3 text-right">
+            <div class="flex items-center justify-end gap-2">
+              <button onclick='openEditUser(${JSON.stringify(u)})' class="px-2.5 py-1 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg border border-blue-200 transition-colors">Edit</button>
+              <button onclick="doDeleteUser('${u.id}','${u.username}')" class="px-2.5 py-1 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg border border-red-200 transition-colors">Delete</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+    } catch (e) {
+      tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-6 text-center text-red-500 text-sm">${e.message}</td></tr>`;
+      Utils.showToast(e.message, 'error');
+    }
+  }
+
+  function prevPage() { if (state.page > 0) { state.page--; loadUsers(); } }
+  function nextPage() { if (state.page < state.totalPages - 1) { state.page++; loadUsers(); } }
+
+  // ── Add User ──────────────────────────────────────────────────
+  function openAddUser() {
+    document.getElementById('userId').value    = '';
+    document.getElementById('fUsername').value = '';
+    document.getElementById('fPassword').value = '';
+    document.getElementById('fEmail').value    = '';
+    document.getElementById('fFullName').value = '';
+    document.getElementById('fIsAdmin').checked  = false;
+    document.getElementById('fIsActive').checked = true;
+    document.getElementById('fUsername').disabled = false;
+    document.getElementById('passwordField').classList.remove('hidden');
+    document.getElementById('formError').classList.add('hidden');
+    document.getElementById('modalTitle').textContent = 'Add User';
+    document.getElementById('userSubmitBtn').textContent = 'Create User';
+    Utils.openModal('userModal');
+  }
+
+  function openEditUser(user) {
+    document.getElementById('userId').value    = user.id;
+    document.getElementById('fUsername').value = user.username;
+    document.getElementById('fEmail').value    = user.email    || '';
+    document.getElementById('fFullName').value = user.full_name || '';
+    document.getElementById('fIsAdmin').checked  = user.is_admin;
+    document.getElementById('fIsActive').checked = user.is_active;
+    document.getElementById('fUsername').disabled = true; // don't change username on edit
+    document.getElementById('passwordField').classList.add('hidden');
+    document.getElementById('formError').classList.add('hidden');
+    document.getElementById('modalTitle').textContent = 'Edit User';
+    document.getElementById('userSubmitBtn').textContent = 'Save Changes';
+    Utils.openModal('userModal');
+  }
+
+  document.getElementById('userForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn     = document.getElementById('userSubmitBtn');
+    const errDiv  = document.getElementById('formError');
+    const id      = document.getElementById('userId').value;
+    const isEdit  = !!id;
+
+    btn.disabled = true;
+    btn.textContent = isEdit ? 'Saving…' : 'Creating…';
+    errDiv.classList.add('hidden');
+
+    const payload = {
+      email:    document.getElementById('fEmail').value.trim()    || undefined,
+      fullName: document.getElementById('fFullName').value.trim() || undefined,
+      is_admin: document.getElementById('fIsAdmin').checked,
+      is_active: document.getElementById('fIsActive').checked,
+    };
+    if (!isEdit) {
+      payload.username = document.getElementById('fUsername').value.trim();
+      payload.password = document.getElementById('fPassword').value;
+      if (!payload.username || !payload.password) {
+        errDiv.textContent = 'Username and password are required';
+        errDiv.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Create User';
+        return;
+      }
+    }
+
+    try {
+      if (isEdit) {
+        await UsersAPI.update(id, payload);
+        Utils.showToast('User updated', 'success');
+      } else {
+        await UsersAPI.create(payload);
+        Utils.showToast('User created', 'success');
+      }
+      Utils.closeModal('userModal');
+      loadUsers();
+    } catch (err) {
+      errDiv.textContent = err.message;
+      errDiv.classList.remove('hidden');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = isEdit ? 'Save Changes' : 'Create User';
+    }
+  });
+
+  async function doDeleteUser(id, username) {
+    if (!confirm(`Delete user "${username}"? This cannot be undone.`)) return;
+    try {
+      await UsersAPI.delete(id);
+      Utils.showToast('User deleted', 'success');
+      loadUsers();
+    } catch (e) {
+      Utils.showToast(e.message, 'error');
+    }
+  }
+
+  document.getElementById('userModal').addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) Utils.closeModal('userModal');
+  });
+
+  loadUsers();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* Sidebar transitions */
+#sidebar { transition: transform 0.25s ease; }
+
+/* Smooth table rows */
+tbody tr { transition: background-color 0.1s; }
+
+/* Modal entrance animation */
+.modal-box { animation: modalIn 0.18s ease; }
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1);    }
+}
+
+/* Toast entrance */
+.toast { animation: slideIn 0.2s ease; }
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+/* Thin scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Nav link active state — applied via JS */
+.nav-active {
+  background-color: rgba(59,130,246,.15) !important;
+  color: #60a5fa !important;
+  font-weight: 600;
+}
+
+/* Pulse skeleton override */
+.skeleton { background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite; }
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Responsive table scroll */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
